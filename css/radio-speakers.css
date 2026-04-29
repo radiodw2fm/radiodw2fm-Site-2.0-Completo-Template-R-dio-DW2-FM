@@ -1,0 +1,277 @@
+﻿/* Radio Speakers Grid - Structural CSS Only */
+.radio-speakers-carousel-wrapper {
+    position: relative;
+    padding: 0 60px;
+}
+
+.radio-speakers-carousel {
+    overflow: hidden;
+}
+
+.radio-speakers-grid {
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: visible;
+    scroll-behavior: smooth;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.radio-speakers-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.radio-speakers-grid.active-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+}
+
+.speaker-item {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex: 0 0 calc((100% - 2rem) / 2);
+    min-width: 0;
+    border-radius: 150px 0 150px 0;
+}
+
+.speaker-item:nth-of-type(even) {
+    border-radius: 0 150px 0 150px;
+}
+
+.speaker-image {
+    width: 100%;
+    position: relative;
+}
+
+.speaker-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 150px 0 150px 0;
+    will-change: border-radius;
+}
+
+.speaker-item:nth-of-type(even) .speaker-image img {
+    border-radius: 0 150px 0 150px;
+}
+
+.speaker-name {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    width: 90%;
+    background-color: #fec914;
+    color: #7d179f;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-radius: 0 0 150px 0;
+    will-change: border-radius;
+}
+
+.speaker-name.pos-left {
+    left: 1rem !important;
+    right: auto !important;
+    width: 90% !important;
+    padding: 2rem 1.5rem !important;
+}
+
+.speaker-name.pos-right {
+    left: auto !important;
+    right: 1rem !important;
+    width: 90% !important;
+    padding: 2rem 1.5rem 2rem 3rem !important;
+}
+
+.speaker-name ul {
+    margin: 0;
+    padding: 1rem 0;
+    width: 100%;
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: start;
+}
+
+.speaker-name ul li {
+    margin: 0;
+    padding: 0 1rem 0 0;
+    color: #7d179f;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.speaker-name ul li a {
+    margin: 0;
+    padding: 0;
+    border-radius: 15px;
+    width: 50px;
+    height: 42px;
+    background-color: #7d179f;
+    color: transparent;
+    font-size: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.speaker-name ul li a i {
+    margin: 0;
+    padding: 0;
+    font-size: 32px;
+    color: #fec914;
+}
+
+.speaker-item:nth-of-type(even) .speaker-image .speaker-name {
+    border-radius: 0 0 0 150px;
+    left: auto;
+    right: 1rem;
+    padding: 2rem 1.5rem 2rem 3rem;
+}
+
+.radio-speakers-nav {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 50px !important;
+    height: 50px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background-color: #fec914 !important;
+    color: #ffffff !important;
+    font-size: 35px !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    cursor: pointer !important;
+    z-index: 10 !important;
+    transition: all 0.3s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
+}
+
+.radio-speakers-nav:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.radio-speakers-nav:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.radio-speakers-prev {
+    left: 0;
+    padding: 0 !important;
+}
+
+.radio-speakers-next {
+    right: 0;
+    padding: 0 !important;
+}
+
+.radio-speakers-nav i {
+    display: block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    font-size: 0.86em;
+    pointer-events: none;
+}
+
+.radio-speakers-nav.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* begin media for smartphone */
+@media (min-width : 230px) and (max-width : 767px) {
+    .radio-speakers-carousel-wrapper {
+        padding: 0 50px;
+    }
+
+    .radio-speakers-grid {
+        gap: 1rem;
+    }
+
+    .speaker-item {
+        flex: 0 0 100%;
+        border-radius: 80px 0 80px 0;
+    }
+
+    .speaker-item:nth-of-type(even) {
+        border-radius: 0 80px 0 80px;
+    }
+
+    .speaker-name {
+        border-radius: 0 0 80px 0;
+        padding: 1rem;
+    }
+
+    .speaker-name.pos-left,
+    .speaker-name.pos-right {
+        left: 1rem !important;
+        right: auto !important;
+        width: 90% !important;
+        padding: 1rem !important;
+    }
+
+    .speaker-item:nth-of-type(even) .speaker-image .speaker-name {
+        border-radius: 0 0 0 80px;
+        padding: 1rem;
+    }
+
+    .speaker-name ul {
+        padding: 0;
+        grid-auto-flow: dense;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-column-gap: 0.5rem;
+        justify-content: center;
+    }
+
+    .speaker-name ul li:first-of-type {
+        width: 100%;
+        padding-bottom: 1rem;
+        white-space: nowrap;
+        grid-column: 1 / span 4;
+        font-size: 28px;
+    }
+
+    .speaker-image img {
+        border-radius: 80px 0 80px 0;
+    }
+
+    .speaker-item:nth-of-type(even) .speaker-image img {
+        border-radius: 0 80px 0 80px;
+    }
+
+    .speaker-name ul li {
+        margin: 0;
+        padding: 0 0 0 0.5rem;
+        text-align: center;
+    }
+
+    .speaker-name ul li a {
+        border-radius: 8px;
+        width: 40px;
+        height: 32px;
+    }
+
+    .speaker-name ul li a i {
+        font-size: 22px;
+    }
+
+    .radio-speakers-nav {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 22px !important;
+    }
+}
